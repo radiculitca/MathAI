@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рабочая область — MATH.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --main-bg: #ad6e44;
+            --dark-brown: #401d05;
+            --hover-brown: #5c2b08;
+            --text-light: #ffffff;
+            --border-width: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--main-bg);
+            font-family: 'Pangolin', cursive;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .screen-frame {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 15px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: var(--border-width) solid var(--dark-brown);
+            background-color: var(--main-bg);
+        }
+
+        /* Навигация */
+        nav {
+            background-color: var(--dark-brown);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--dark-brown);
+        }
+
+        .logo { font-size: 2rem; text-decoration: none; color: white; }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover { border-bottom: 2px solid #ffca99; }
+
+        /* Основная рабочая область */
+        .workspace {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Диалоговое окно */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(var(--dark-brown) 1px, transparent 1px);
+            background-size: 40px 40px;
+            position: relative;
+
+            min-height: 0; /* 🔥 ВАЖНО */
+        }
+
+        /* Шапка чата с кнопкой "Новый чат" */
+        .chat-header {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--dark-brown);
+            background: rgba(173, 110, 68, 0.9);
+        }
+
+        .new-chat-btn {
+            background-color: #ffca99;
+            color: var(--dark-brown);
+            border: var(--border-width) solid var(--dark-brown);
+            padding: 8px 20px;
+            font-family: 'Pangolin', cursive;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .new-chat-btn:hover {
+            background-color: white;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--dark-brown);
+        }
+
+        /* Поле сообщений */
+        .messages-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            min-height: 0;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px 20px;
+            border: var(--border-width) solid var(--dark-brown);
+            font-size: 1.2rem;
+
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background-color: #f0e2d9;
+            color: var(--dark-brown);
+            box-shadow: 8px 8px 0px var(--dark-brown);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--dark-brown);
+            color: white;
+            box-shadow: -8px 8px 0px rgba(0,0,0,0.2);
+        }
+
+        /* Ввод сообщения */
+        .input-area {
+            padding: 20px 30px;
+            background: var(--dark-brown);
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 15px;
+            border: var(--border-width) solid white;
+            background: transparent;
+            color: white;
+            font-family: 'Pangolin', cursive;
+            font-size: 1.2rem;
+            outline: none;
+        }
+
+        .send-btn {
+            background: #ffca99;
+            border: none;
+            padding: 0 30px;
+            font-family: 'Pangolin', cursive;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .send-btn:hover { background: white; }
+
+        /* Сайдбар справа */
+        .sidebar {
+            width: 300px;
+            border-left: var(--border-width) solid var(--dark-brown);
+            background-color: rgba(64, 29, 5, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            padding: 20px;
+            background: var(--dark-brown);
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .topic-list {
+            list-style: none;
+            overflow-y: auto;
+        }
+
+        .topic-item {
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--dark-brown);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .topic-item:hover {
+            background-color: var(--dark-brown);
+            color: white;
+        }
+
+        .topic-item.active {
+            background-color: #ffca99;
+            color: var(--dark-brown);
+            font-weight: bold;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--main-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--dark-brown); }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-frame">
+        <div class="main-container">
+            
+            <nav>
+                <a href="#" class="logo">MATH.AI</a>
+                <div class="nav-links">
+                    <a href="{% url "chat-history" %}">ИСТОРИЯ</a>
+                    <a href="{% url "profile" %}">ПРОФИЛЬ</a>
+                    <a href="{% url "logout" %}" class="logout">ВЫЙТИ</a>
+                </div>
+            </nav>
+
+            <div class="workspace">
+                
+                <main class="chat-container">
+                    <div class="chat-header">
+                        <span>MATH.AI - Выбери тему для начала</span>
+                        <button class="new-chat-btn" disabled style="opacity: 0.5;">+ НОВЫЙ ЧАТ</button>
+                    </div>
+
+                    <div class="messages-area">
+                        {% if user_chats %}
+                            <div style="padding: 20px; text-align: center; color: rgba(255,255,255,0.8);">
+                                <h2 style="margin-bottom: 20px; font-size: 1.5rem;">Последние чаты</h2>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    {% for chat in user_chats %}
+                                        <a href="{% url 'chat_detail' chat.id %}" style="color: white; text-decoration: none; padding: 15px; background: rgba(255,255,255,0.1); border: 2px solid white; border-radius: 5px; transition: 0.2s;">
+                                            <div>{{ chat.topic.name }}</div>
+                                            <small>{{ chat.created_at|date:"d.m.Y H:i" }}</small>
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        <div style="padding: 20px; text-align: center; color: rgba(255,255,255,0.8);">
+                            <p style="font-size: 1.3rem; margin-bottom: 20px;">Выберите тему в правой панели, чтобы начать новый чат</p>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <input type="text" placeholder="Выберите тему, чтобы начать чат..." disabled style="color: rgba(255,255,255,0.5);">
+                        <button class="send-btn" disabled style="opacity: 0.5;">ОТПРАВИТЬ</button>
+                    </div>
+                </main>
+
+                <aside class="sidebar">
+                    <div class="sidebar-title">ТЕМЫ ЗАДАЧ</div>
+                    <ul class="topic-list">
+                        {% for topic in topics %}
+                            <li class="topic-item">
+                                <a href="{% url 'start_topic_chat' topic.slug %}">{{ topic.name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </aside>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math AI — Твой персональный репетитор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #ad6e44;
+            --dark-brown: #401d05;
+            --hover-brown: #5c2b08;
+            --text-light: #ffffff;
+            --border-width: 4px; /* Толщина рамки */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--main-bg);
+            font-family: 'Pangolin', cursive;
+            color: var(--text-light);
+            overflow: hidden; /* Убираем лишний скролл, если контент влезает */
+        }
+
+        /* Общая обертка-рамка на весь экран */
+        .screen-frame {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: var(--border-width) solid var(--dark-brown);
+            background-color: var(--main-bg);
+            position: relative;
+        }
+
+        /* Навигация как часть рамки */
+        nav {
+            background-color: var(--dark-brown);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--dark-brown);
+        }
+
+        .logo {
+            font-size: 2rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1.2rem;
+        }
+
+        /* Контентная часть */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around; /* Равномерно распределяем блоки по высоте */
+            padding: 40px;
+            text-align: center;
+            background-image: radial-gradient(var(--dark-brown) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        header h1 {
+            font-size: clamp(3rem, 8vw, 5rem); /* Огромный заголовок */
+            line-height: 1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Сетка карточек: большие, без отступов, с границами */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: var(--border-width) solid var(--dark-brown);
+            border-bottom: var(--border-width) solid var(--dark-brown);
+        }
+
+        .feature-card {
+            padding: 40px 20px;
+            border-right: var(--border-width) solid var(--dark-brown);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature-card:last-child {
+            border-right: none;
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #401d05; /* Темный акцент для читаемости заголовков */
+            background: #ffca99;
+            display: inline-block;
+            align-self: center;
+            padding: 0 10px;
+        }
+
+        .feature-card p {
+            font-size: 1.3rem;
+            line-height: 1.2;
+        }
+
+        /* Гигантская кнопка */
+        .cta-section {
+            padding: 20px 0;
+        }
+
+        .main-btn {
+            background-color: var(--dark-brown);
+            color: white;
+            padding: 30px 80px;
+            font-size: 2.5rem;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.2); /* Тень для веса */
+        }
+
+        .main-btn:hover {
+            background-color: var(--hover-brown);
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.3);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            html, body { overflow: auto; }
+            .features { grid-template-columns: 1fr; }
+            .feature-card { border-right: none; border-bottom: var(--border-width) solid var(--dark-brown); }
+            header h1 { font-size: 3rem; }
+            .screen-frame { height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-frame">
+        <div class="main-container">
+            
+            <nav>
+                <div class="logo">MATH.AI</div>
+                <div class="nav-links">
+                    <a href="{% url "login" %}">Личный кабинет</a>
+                    
+                </div>
+            </nav>
+
+            <div class="content">
+                <header>
+                    <h1>ЕГЭ МАТЕМАТИКА</h1>
+                    <p>Твой личный ИИ-репетитор, который объясняет "на пальцах".</p>
+                </header>
+
+                <section class="features">
+                    <div class="feature-card">
+                        <h3>ЛОГИКА</h3>
+                        <p>Учим понимать суть формул, а не просто зазубривать их для теста.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>ТЕМП</h3>
+                        <p>ИИ подстраивается под твою скорость. Не понял? Объясним еще раз.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>ИТОГ</h3>
+                        <p>Гарантированный прогресс при ежедневных диалогах с нейросетью.</p>
+                    </div>
+                </section>
+
+                <div class="cta-section">
+                    <a href="{% url "login" %}" class="main-btn">НАЧАТЬ ПОДГОТОВКУ</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

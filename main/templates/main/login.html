@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — MATH.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #ad6e44;
+            --dark-brown: #401d05;
+            --hover-brown: #5c2b08;
+            --text-light: #ffffff;
+            --border-width: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--main-bg);
+            font-family: 'Pangolin', cursive;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .screen-frame {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: var(--border-width) solid var(--dark-brown);
+            background-color: var(--main-bg);
+            position: relative;
+        }
+
+        nav {
+            background-color: var(--dark-brown);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--dark-brown);
+        }
+
+        .logo {
+            font-size: 2rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+        }
+
+        .auth-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(var(--dark-brown) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .login-box {
+            background-color: var(--main-bg);
+            border: var(--border-width) solid var(--dark-brown);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 15px 15px 0px var(--dark-brown);
+            position: relative;
+        }
+
+        /* Декоративный уголок "Совет ИИ" */
+        .ai-tip {
+            position: absolute;
+            top: -60px;
+            right: -40px;
+            background: #ffca99;
+            color: var(--dark-brown);
+            padding: 10px 15px;
+            border: var(--border-width) solid var(--dark-brown);
+            font-size: 0.9rem;
+            max-width: 200px;
+            transform: rotate(5deg);
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 0.9;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Pangolin', cursive;
+            font-size: 1.2rem;
+            border: var(--border-width) solid var(--dark-brown);
+            background: #f0e2d9;
+            color: var(--dark-brown);
+            outline: none;
+        }
+
+        input:focus {
+            background: #ffffff;
+        }
+
+        .forgot-pass {
+            display: block;
+            text-align: right;
+            margin-bottom: 20px;
+            color: var(--dark-brown);
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--dark-brown);
+            color: white;
+            padding: 18px;
+            font-size: 1.8rem;
+            font-family: 'Pangolin', cursive;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--hover-brown);
+            transform: translate(-3px, -3px);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+        }
+
+        .alt-action {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.1rem;
+        }
+
+        .alt-action a {
+            color: var(--dark-brown);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Ошибка */
+        .error-message {
+            background-color: #b94b20;
+            color: white;
+            padding: 15px;
+            border: var(--border-width) solid #3b1902;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Контейнер для пароля с иконкой глаза */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.3rem;
+            user-select: none;
+            color: var(--dark-brown);
+        }
+
+        .toggle-password:hover {
+            opacity: 0.7;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .login-box { padding: 20px; box-shadow: none; width: 90%; }
+            h2 { font-size: 2.2rem; }
+            .ai-tip { display: none; }
+            .screen-frame { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-frame">
+        <div class="main-container">
+            
+            <nav>
+                <a href="{% url "welcome" %}" class="logo">MATH.AI</a>
+            </nav>
+
+            <div class="auth-content">
+                <div class="login-box">
+                    <div class="ai-tip">Рад видеть! Решим сегодня пару логарифмов? 😉</div>
+                    
+                    <h2>ВХОД В СИСТЕМУ</h2>
+                    
+                    <form method="POST" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        
+                        {% if error %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endif %}
+                        
+                        <div class="input-group">
+                            <label for="username">ЛОГИН ИЛИ ПОЧТА</label>
+                            <input type="text" id="username" name="username" placeholder="STUDENT_2026" value="{{ username }}" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="password">ПАРОЛЬ</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" placeholder="********" required>
+                                <span class="toggle-password" id="togglePassword">◉</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="forgot-pass">ЗАБЫЛ ПАРОЛЬ?</a>
+
+                        <button type="submit" class="submit-btn">ВОЙТИ В КАБИНЕТ</button>
+                    </form>
+
+                    <p class="alt-action">
+                        Впервые здесь? <a href="{% url "registration" %}">РЕГИСТРАЦИЯ</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility on eye icon hover
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('mouseenter', function() {
+                passwordInput.type = 'text';
+            });
+
+            togglePassword.addEventListener('mouseleave', function() {
+                passwordInput.type = 'password';
+            });
+
+            // For touch devices: click to toggle
+            togglePassword.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                } else {
+                    passwordInput.type = 'password';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

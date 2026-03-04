@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — MATH.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #ad6e44;
+            --dark-brown: #401d05;
+            --hover-brown: #5c2b08;
+            --accent-sand: #ffca99;
+            --text-light: #ffffff;
+            --border-width: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--main-bg);
+            font-family: 'Pangolin', cursive;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .screen-frame {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: var(--border-width) solid var(--dark-brown);
+            background-color: var(--main-bg);
+            background-image: radial-gradient(var(--dark-brown) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        nav {
+            background-color: var(--dark-brown);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--dark-brown);
+        }
+
+        .logo { font-size: 2rem; text-decoration: none; color: white; }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Контент профиля */
+        .profile-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .profile-card {
+            background-color: var(--main-bg);
+            border: var(--border-width) solid var(--dark-brown);
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            box-shadow: 20px 20px 0px var(--dark-brown);
+            margin: 0 20px;
+        }
+
+        /* Левая часть: Фото */
+        .profile-photo-section {
+            background-color: var(--dark-brown);
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 14px;
+            cursor: move;
+        }
+
+        .photo-placeholder {
+            width: 240px;
+            height: 240px;
+            background-color: var(--accent-sand);
+            border: var(--border-width) solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--dark-brown);
+            background-size: cover;
+            margin: 0 auto;
+            background-position: center;
+        }
+
+        .photo-btn {
+            width: 100%;
+            max-width: 300px;
+            max-height: 100px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .status-badge {
+            background: var(--accent-sand);
+            color: var(--dark-brown);
+            padding: 5px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Правая часть: Данные */
+        .profile-info {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-row {
+            border-bottom: 2px solid var(--dark-brown);
+            padding-bottom: 10px;
+        }
+
+        .label {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--dark-brown);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 1.8rem;
+            color: white;
+            line-height: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Поля ввода в профиле */
+        .input-box {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.9rem;
+            border: 2px solid var(--dark-brown);
+            background: #fff7ee;
+            color: var(--dark-brown);
+            outline: none;
+            box-sizing: border-box;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: clip;
+        }
+
+        .input-row { display: flex; gap: 12px; }
+        .input-row .input-box { flex: 1; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        /* Кнопки управления */
+        .profile-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            font-family: 'Pangolin', cursive;
+            font-size: 1rem;
+            border: var(--border-width) solid var(--dark-brown);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-edit { background: var(--accent-sand); color: var(--dark-brown); margin-top: 20px; }
+        .btn-logout { background: var(--dark-brown); color: white; }
+
+        .btn:hover {
+            filter: brightness(1.1);
+            transform: translate(-3px, -3px);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+
+        .joined-date { display: block; width: 100%; text-align: center; }
+
+        @media (max-width: 800px) {
+            .profile-card { grid-template-columns: 1fr; }
+            .profile-photo-section { padding: 20px; }
+            .screen-frame { overflow-y: auto; height: auto; }
+            html, body { overflow: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-frame">
+        <div class="main-container">
+            
+            <nav>
+                <a href="{% url "home" %}" class="logo">MATH.AI</a>
+                <div class="nav-links">
+                    <a href="{% url "home" %}">Чат</a>
+                    <a href="{% url "chat-history" %}">История</a>
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'admin:index' %}">АДМИН</a>
+                    {% endif %}
+                    <a href="{% url "logout" %}" class="logout">Выйти</a>
+                </div>
+            </nav>
+
+            <div class="profile-content">
+                <div class="profile-card">
+                    
+                    <div class="profile-photo-section" draggable="true">
+                        <div class="photo-placeholder" id="photoPreview">👤</div>
+                        <button type="button" class="btn photo-btn" id="addPhotoBtn">Добавить фото</button>
+                        <input type="file" id="photoInput" name="photo" accept="image/*" style="display:none;">
+                        <p class="joined-date" style="text-align: center; font-size: 0.9rem; opacity: 0.9; width:100%;">На платформе с: {% if request.user.date_joined %}{{ request.user.date_joined|date:"d.m.Y" }}{% else %}—{% endif %}</p>
+                    </div>
+
+                    <div class="profile-info">
+                        <form method="POST" action="{% url 'profile' %}" enctype="multipart/form-data" id="profileForm">
+                            {% csrf_token %}
+                            <input type="hidden" id="imageInput" name="image">
+                            {% csrf_token %}
+
+                            <div class="info-row">
+                                <span class="label">Фамилия / Имя / Отчество</span>
+                                <div class="input-row">
+                                    <input type="text" name="last_name" id="last_name" class="input-box" placeholder="Фамилия" value="{{ request.user.last_name }}">
+                                    <input type="text" name="first_name" id="first_name" class="input-box" placeholder="Имя" value="{{ request.user.first_name }}">
+                                    <input type="text" name="middle_name" id="middle_name" class="input-box" placeholder="Отчество" value="{{ request.user.middle_name|default:'' }}">
+                                </div>
+                            </div>
+
+                            <div class="stats-grid">
+                                <div class="info-row">
+                                    <span class="label">Статус</span>
+                                    <select name="status" id="status" class="input-box">
+                                        <option value="">Выберите статус</option>
+                                        <option value="school" {% if request.user.status == 'school' %}selected{% endif %}>Ученик</option>
+                                        <option value="student" {% if request.user.status == 'student' %}selected{% endif %}>Студент</option>
+                                        <option value="tutor" {% if request.user.status == 'tutor' %}selected{% endif %}>Репетитор</option>
+                                        <option value="teacher" {% if request.user.status == 'teacher' %}selected{% endif %}>Преподаватель</option>
+                                        <option value="parent" {% if request.user.status == 'parent' %}selected{% endif %}>Родитель</option>
+                                    </select>
+                                </div>
+
+                                <div class="info-row" id="year-row" style="display:none;">
+                                    <span class="label" id="year-label">Год обучения</span>
+                                    <select name="year" id="year" class="input-box">
+                                        <!-- options set by JS -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="stats-grid">
+                                <div class="info-row">
+                                    <span class="label">Мой E-mail</span>
+                                    <input type="email" name="email" id="email" class="input-box" placeholder="email@example.com" value="{{ request.user.email }}">
+                                </div>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button type="submit" class="btn btn-edit">Сохранить</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Show user profile photo if exists
+        const photoPreview = document.getElementById('photoPreview');
+        {% if request.user.image %}
+            photoPreview.style.backgroundImage = `url({{ request.user.image.url }})`;
+            photoPreview.textContent = '';
+            photoPreview.style.backgroundSize = 'cover';
+            photoPreview.style.backgroundPosition = 'center';
+        {% endif %}
+
+        // Photo button stub: trigger hidden file input
+        const addPhotoBtn = document.getElementById('addPhotoBtn');
+        const photoInput = document.getElementById('photoInput');
+        const imageInput = document.getElementById('imageInput');
+        const profileForm = document.getElementById('profileForm');
+
+        if (addPhotoBtn && photoInput) {
+            addPhotoBtn.addEventListener('click', () => photoInput.click());
+            photoInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    photoPreview.style.backgroundImage = `url(${ev.target.result})`;
+                    photoPreview.textContent = '';
+                    photoPreview.style.backgroundSize = 'cover';
+                    photoPreview.style.backgroundPosition = 'center';
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Handle form submission with file
+        if (profileForm) {
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                
+                // Add photo file if selected
+                if (photoInput && photoInput.files.length > 0) {
+                    formData.set('image', photoInput.files[0]);
+                }
+                
+                // Send form with AJAX
+                fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ошибка при сохранении профиля');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Ошибка при отправке формы');
+                });
+            });
+        }
+
+        // Status -> year options logic
+        const statusSelect = document.getElementById('status');
+        const yearRow = document.getElementById('year-row');
+        const yearSelect = document.getElementById('year');
+        const yearLabel = document.getElementById('year-label');
+        const currentYear = "{{ request.user.year|default:'' }}";
+
+        function setYearOptionsForStatus(status) {
+            yearSelect.innerHTML = '';
+            if (status === 'school') {
+                for (let i = 1; i <= 11; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = `${i} класс`;
+                    if (String(i) === currentYear) opt.selected = true;
+                    yearSelect.appendChild(opt);
+                }
+                yearLabel.textContent = 'Класс';
+                yearRow.style.display = '';
+            } else if (status === 'student') {
+                for (let i = 1; i <= 6; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = `${i} курс`;
+                    if (String(i) === currentYear) opt.selected = true;
+                    yearSelect.appendChild(opt);
+                }
+                const opt = document.createElement('option');
+                opt.value = 'master';
+                opt.textContent = 'Магистратура';
+                if ('master' === currentYear) opt.selected = true;
+                yearSelect.appendChild(opt);
+                yearLabel.textContent = 'Курс';
+                yearRow.style.display = '';
+            } else {
+                yearRow.style.display = 'none';
+            }
+        }
+
+        if (statusSelect) {
+            statusSelect.addEventListener('change', function() {
+                setYearOptionsForStatus(this.value);
+            });
+            // initialize if value present
+            setYearOptionsForStatus(statusSelect.value);
+        }
+    </script>
+
+</body>
+</html>
